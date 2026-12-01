@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://xiaosang.cc/spud-squad/">▶ Play Online</a>
+  <a href="https://tools.xiaosang.cc/spud-squad/">▶ Play Online</a>
   ·
   <a href="https://github.com/holynova/spud-squad">GitHub Repository</a>
 </p>

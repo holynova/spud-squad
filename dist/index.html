@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spud Squad - 3D Survivors</title>
+  <style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:#0a0a12;width:100%;height:100%;font-family:Segoe UI,system-ui,sans-serif;overflow:hidden}#app{width:100%;height:100%;position:relative}canvas{width:100%;height:100%;display:block}#ui-layer{pointer-events:none;flex-direction:column;justify-content:center;align-items:center;display:flex;position:absolute;inset:0}.menu-screen{pointer-events:all;text-align:center;color:#fff}.menu-screen h1{letter-spacing:4px;background:linear-gradient(135deg,#ffb13b,#ff5f6d,#c46bff);-webkit-text-fill-color:transparent;text-shadow:0 0 60px #ffb13b4d;-webkit-background-clip:text;margin-bottom:8px;font-size:72px;font-weight:900}.menu-screen .subtitle{color:#8892b0;letter-spacing:2px;margin-bottom:40px;font-size:18px}.char-select{justify-content:center;gap:16px;margin-bottom:32px;display:flex}.char-card{cursor:pointer;text-align:center;background:#ffffff0a;border:2px solid #ffffff14;border-radius:12px;width:140px;padding:20px 12px;transition:all .2s}.char-card:hover{background:#ffffff14;transform:translateY(-4px)}.char-card.selected{border-color:var(--char-color);box-shadow:0 0 24px var(--char-color);background:#ffffff1a}.char-card .icon{margin-bottom:8px;font-size:40px}.char-card .name{margin-bottom:4px;font-size:16px;font-weight:700}.char-card .desc{color:#8892b0;font-size:11px;line-height:1.4}.btn{pointer-events:all;cursor:pointer;letter-spacing:2px;color:#0a0a12;text-transform:uppercase;background:linear-gradient(135deg,#ffb13b,#ff7a3b);border:none;border-radius:8px;outline:none;padding:14px 48px;font-size:18px;font-weight:700;transition:all .2s}.btn:hover{transform:scale(1.05);box-shadow:0 0 30px #ffb13b80}#hud{pointer-events:none;padding:16px 24px;display:none;position:absolute;top:0;left:0;right:0}#hud .top-bar{justify-content:space-between;align-items:flex-start;display:flex}#hud .hp-bar{background:#00000080;border:1px solid #ffffff26;border-radius:10px;width:280px;height:20px;overflow:hidden}#hud .hp-fill{background:linear-gradient(90deg,#ff4d6d,#ff7a3b);border-radius:10px;height:100%;transition:width .2s}#hud .hp-text{color:#fff;text-align:center;margin-top:4px;font-size:12px}#hud .stats{color:#fff;text-align:right;font-size:14px;line-height:1.8}#hud .stats span{color:#ffb13b;font-weight:700}#wave-banner{color:#fff;letter-spacing:6px;text-shadow:0 0 40px #ffb13b99;opacity:0;pointer-events:none;font-size:48px;font-weight:900;transition:opacity .5s;position:absolute;top:20%;left:50%;transform:translate(-50%)}#levelup-screen{pointer-events:all;background:#000000b3;flex-direction:column;justify-content:center;align-items:center;display:none;position:absolute;inset:0}#levelup-screen h2{color:#ffb13b;letter-spacing:4px;margin-bottom:24px;font-size:36px}#levelup-screen .cards{gap:20px;display:flex}.upgrade-card{cursor:pointer;text-align:center;color:#fff;background:#ffffff0f;border:2px solid #ffffff1a;border-radius:12px;width:200px;padding:24px;transition:all .2s}.upgrade-card:hover{border-color:#ffb13b;transform:translateY(-6px)scale(1.03);box-shadow:0 0 30px #ffb13b4d}.upgrade-card .icon{margin-bottom:12px;font-size:36px}.upgrade-card .title{margin-bottom:8px;font-size:16px;font-weight:700}.upgrade-card .desc{color:#8892b0;font-size:12px;line-height:1.5}#gameover-screen{pointer-events:all;color:#fff;text-align:center;background:#000c;flex-direction:column;justify-content:center;align-items:center;display:none;position:absolute;inset:0}#gameover-screen h2{color:#ff4d6d;margin-bottom:16px;font-size:56px}#gameover-screen .summary{color:#8892b0;margin-bottom:32px;font-size:18px;line-height:2}#gameover-screen .summary span{color:#ffb13b;font-weight:700}#crosshair{pointer-events:none;border:2px solid #fff9;border-radius:50%;width:20px;height:20px;display:none;position:absolute;transform:translate(-50%,-50%)}</style>
+  <script type="module" crossorigin src="/spud-squad/assets/index-CRdPoCdf.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="ui-layer">
+      <div id="menu" class="menu-screen">
+        <h1>SPUD SQUAD</h1>
+        <p class="subtitle">3D SURVIVORS</p>
+        <div class="char-select" id="char-select"></div>
+        <button class="btn" id="start-btn">开始游戏</button>
+        <p style="margin-top:24px;"><a href="https://github.com/holynova/spud-squad" target="_blank" style="color:#8892b0;text-decoration:none;font-size:14px;">GitHub</a></p>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="top-bar">
+        <div>
+          <div class="hp-bar"><div class="hp-fill" id="hp-fill"></div></div>
+          <div class="hp-text" id="hp-text">100 / 100</div>
+        </div>
+        <div class="stats">
+          <div>波次: <span id="stat-wave">1</span></div>
+          <div>击杀: <span id="stat-kills">0</span></div>
+          <div>金币: <span id="stat-gold">0</span></div>
+          <div>等级: <span id="stat-level">1</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="wave-banner"></div>
+    <div id="levelup-screen">
+      <h2>升级!</h2>
+      <div class="cards" id="upgrade-cards"></div>
+    </div>
+    <div id="gameover-screen">
+      <h2>游戏结束</h2>
+      <div class="summary" id="gameover-summary"></div>
+      <button class="btn" id="restart-btn">重新开始</button>
+    </div>
+    <div id="crosshair"></div>
+  </div>
+</body>
+</html>
